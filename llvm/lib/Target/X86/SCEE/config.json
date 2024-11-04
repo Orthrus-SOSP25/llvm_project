@@ -1,0 +1,24 @@
+{
+  "workmode": "injection",
+  "profiles": [{
+    "name": "Bar Function Random Nop Error",
+    "function": "_Z3bari",
+    "select_mode": "all",
+    "match_mode": [],
+    "faults": [
+      {
+        "repeat_count": 1,
+        "types": "nop",
+        "pc": [ 1 ],
+        "insts_only": [],
+        "insts_ignore": [],
+        "options": []
+      }
+    ]
+  }],
+  "insts_only": [
+  ],
+  "insts_ignore": [
+    ""
+  ]
+}

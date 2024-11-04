@@ -1,0 +1,32 @@
+# profile: dump function and insts info
+# injection: run injections
+work_mode: profile
+
+# random, all
+select_method: random
+
+profile:
+  # real name or mangled name
+  - function: memcmp(void*, void*, int)
+
+    # do fj `repeat_count` times
+    repeat_count: 1
+
+    # faults
+    faults:
+      # pc start at 0
+      # if inst_filter is empty, then pc range is all insts of the function
+      - pc: [0, 1]         # nop, stuck_at_0, stuck_at_1
+        inst_filter: []
+        fault_type: nop
+      - pc: [1, 2, 0xFF]
+        inst_filter: []
+        fault_type: stuck_at_0
+
+      # If inst filter exists, then pc is based on filterd insts
+      - pc: []            # random
+        inst_filter: ['add', 'sub']
+        fault_type: stuck_at_1
+      - pc: [] # random
+        inst_filter: ['add']
+        fault_type: stuck_at_1

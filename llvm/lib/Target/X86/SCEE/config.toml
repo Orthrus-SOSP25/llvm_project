@@ -1,0 +1,31 @@
+# profile: dump function and insts info
+# injection: run injections
+[core]
+workmode = "injection"
+
+# random, all
+select_method = "random"
+
+[[profiles]]
+function = "_Z3Bari"
+repeat_count = 1
+faults = [
+  {type=["nop"], pc=[], inst_filter=[]},
+]
+
+
+
+  # # real name or mangled name
+  # # - function: bar(int)
+  # - function: _Z3Bari
+
+  #   # do fj `repeat_count` times
+  #   repeat_count: 1
+
+  #   # faults
+  #   faults:
+  #     # pc start at 0
+  #     # if inst_filter is empty, then pc range is all insts of the function
+  #     - pc: []         # nop, stuck_at_0, stuck_at_1
+  #       inst_filter: []
+  #       fault_type: nop

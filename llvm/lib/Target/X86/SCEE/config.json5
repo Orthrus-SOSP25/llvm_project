@@ -1,0 +1,18 @@
+{
+    "select_method": "random",
+    "target": [
+        {
+            "function": "memcmp",
+            "fault_type": [
+                "stuck_at_0", 
+                "stuck_at_1", 
+                "nop"
+            ],
+            "repeat": 1,
+            "pc": [
+                "-1"
+            ]
+        }
+
+    ]
+}
